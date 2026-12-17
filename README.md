@@ -5,9 +5,8 @@ de suivre les contributions par contribuable et par type de taxe, et
 d'assurer la traçabilité des entrées de fonds publics.
 
 > Projet développé par **Achraf Fahmi** dans un cadre académique.
-> Version la plus récente de l'application (l'ancien dépôt `django-project`
-> en est la version antérieure). Les montants sont affichés en euros (€),
-> comme dans l'application d'origine.
+> Version actuelle de l'application. Les montants sont affichés en
+> euros (€), comme dans l'application d'origine.
 
 ## Aperçu
 
