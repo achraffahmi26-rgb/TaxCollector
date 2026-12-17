@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block page_title %}Supprimer la suggestion{% endblock %}
+{% block content %}
+<div class="alert alert-danger"><h4 class="alert-heading"><i class="bi bi-exclamation-triangle"></i> Confirmation de suppression</h4>
+<p class="mb-0">Êtes-vous sûr de vouloir supprimer cette suggestion ? Cette action est irréversible.</p></div>
+<p><strong>Suggestion :</strong> {{ i.description }}</p>
+<form method="post">{% csrf_token %}
+<a href="{% url 'fiscal:liste_suggestion' %}" class="btn btn-outline-secondary">Annuler</a>
+<button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Supprimer définitivement</button>
+</form>
+{% endblock %}

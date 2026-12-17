@@ -1,0 +1,22 @@
+{% extends "admin/login.html" %}
+{# Page de connexion aux couleurs TaxCollector (vert forêt + or).
+   Le formulaire, ses champs et son action restent ceux de Django admin. #}
+{% block title %}Connexion — TaxCollector{% endblock %}
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">TaxCollector</a></h1>
+{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  body.login{background:radial-gradient(760px 420px at 80% -60px,rgba(201,162,39,.35),transparent 60%),linear-gradient(160deg,#0b3d2e,#06241b);}
+  .login #container{background:#fffdf7;border:1px solid #e3dcc9;border-top:6px solid #c9a227;
+    border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.45);overflow:hidden;}
+  .login #header{background:#0b3d2e;color:#f3ead2;padding:20px 16px;}
+  .login #header a{color:#fff;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;}
+  .login .form-row label{color:#0b3d2e;font-weight:700;}
+  .login .form-row input{border:1.5px solid #d8cdb0;border-radius:10px;padding:10px 12px;}
+  .login .form-row input:focus{border-color:#c9a227;outline:3px solid rgba(201,162,39,.35);}
+  .login .submit-row input{background:linear-gradient(180deg,#14634a,#0e513c);border:0;
+    border-radius:10px;padding:11px 22px;font-weight:700;cursor:pointer;}
+  .login .submit-row input:hover{background:#0b3d2e;}
+</style>
+{% endblock %}

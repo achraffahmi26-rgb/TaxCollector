@@ -39,7 +39,7 @@ class RecetteSearchForm(forms.Form):
     )
     
     type_impot = forms.ModelChoiceField(
-        queryset=TypeImpot.objects.all().order_by('libelle'),
+        queryset=TypeImpot.objects.none(),
         required=False,
         label="Type d'impôt",
         widget=forms.Select(attrs={'class': 'form-control'})
@@ -68,6 +68,11 @@ class RecetteSearchForm(forms.Form):
         label="Date de fin",
         widget=forms.DateInput(attrs={'type': 'date', 'class': 'form-control'})
     )
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['type_impot'].queryset = TypeImpot.objects.all().order_by('libelle')
 
 
 class ContribuableForm(forms.ModelForm):
@@ -115,7 +120,11 @@ class suggestionForm(forms.ModelForm):
     """
     class Meta:
         model = suggestion
-        fields = [ 'description']
+        fields = ['description']
+        widgets = {
+            'description': forms.Textarea(attrs={'rows': 3, 'class': 'form-control',
+                'placeholder': 'Décrivez votre suggestion (200 caractères max)'}),
+        }
         
     
    

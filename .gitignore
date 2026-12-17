@@ -1,8 +1,49 @@
-.venv/
-venv/
+# Python
 __pycache__/
 *.py[cod]
-.env
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Django / local data
+*.log
+local_settings.py
 db.sqlite3
-node_modules/
+db.sqlite3-journal
+*.sqlite3
+media/
+staticfiles/
+
+# Environment / secrets (never commit real values)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tests / caches
 .pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

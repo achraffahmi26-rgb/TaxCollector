@@ -3,6 +3,7 @@ from django.db.models import Sum, Count, Q
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.core.paginator import Paginator
+from django.contrib import messages
 from datetime import datetime, timedelta
 from .models import Recette, Contribuable, TypeImpot, suggestion
 from .forms import RecetteForm, RecetteSearchForm, ContribuableForm, TypeImpotForm, suggestionForm 
@@ -12,50 +13,56 @@ from .decorators import agent_tresor_required, analyste_fiscal_required, get_use
 
 
 
+@login_required
 def liste_suggestion(request):
-    """
-    Liste des idées
-    """
-    i = suggestion.objects.all()
-    return render(request, 'fiscal/liste_suggestion.html', {'suggestions': i})
+    """Liste des suggestions des utilisateurs."""
+    suggestions = suggestion.objects.all().order_by('-id')
+    return render(request, 'fiscal/liste_suggestion.html', {'suggestions': suggestions})
 
 
+@login_required
 def supprimer_i(request, pk):
+    """Suppression d'une suggestion : confirmation puis POST uniquement."""
     i = get_object_or_404(suggestion, id=pk)
-    i.delete()
-    return redirect('fiscal:liste_suggestion')
-
-
-def modifier_i(request, pk):
-    i = get_object_or_404(suggestion, id=pk)
-
     if request.method == 'POST':
-        i.description = request.POST.get('description', '')
-        i.save()
+        i.delete()
+        messages.success(request, 'Suggestion supprimée.')
         return redirect('fiscal:liste_suggestion')
+    return render(request, 'fiscal/supprimer_i.html', {'i': i})
 
-    return render(request, 'fiscal/modifier_i.html', {'i': i})
+
+@login_required
+def modifier_i(request, pk):
+    """Modification d'une suggestion, validée par le formulaire."""
+    i = get_object_or_404(suggestion, id=pk)
+    if request.method == 'POST':
+        form = suggestionForm(request.POST, instance=i)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Suggestion modifiée.')
+            return redirect('fiscal:liste_suggestion')
+    else:
+        form = suggestionForm(instance=i)
+    return render(request, 'fiscal/modifier_i.html', {'form': form, 'i': i})
 
 
+@login_required
 def ajouter_suggestion(request):
-    """
-    Ajouter un nouveau suggestion
-    """
+    """Ajouter une nouvelle suggestion."""
     if request.method == 'POST':
         form = suggestionForm(request.POST)
         if form.is_valid():
             form.save()
+            messages.success(request, 'Suggestion ajoutée.')
             return redirect('fiscal:liste_suggestion')
     else:
         form = suggestionForm()
-
     return render(request, 'fiscal/ajouter_suggestion.html', {'form': form})
 
 
 
 
-
-
+@login_required
 def dashboard(request):
     """
     Tableau de bord principal avec statistiques
@@ -108,6 +115,7 @@ def dashboard(request):
     return render(request, 'fiscal/dashboard.html', context)
 
 
+@login_required
 def liste_recettes(request):
     """
     Liste des recettes avec recherche et filtrage
@@ -131,11 +139,11 @@ def liste_recettes(request):
             recettes = recettes.filter(type_impot=cleaned_data['type_impot'])
         
         # Filtre par montant minimum
-        if cleaned_data.get('montant_min'):
+        if cleaned_data.get('montant_min') is not None:
             recettes = recettes.filter(montant__gte=cleaned_data['montant_min'])
         
         # Filtre par montant maximum
-        if cleaned_data.get('montant_max'):
+        if cleaned_data.get('montant_max') is not None:
             recettes = recettes.filter(montant__lte=cleaned_data['montant_max'])
         
         # Filtre par date de début
@@ -209,6 +217,7 @@ def supprimer_recette(request, pk):
     return render(request, 'fiscal/supprimer_recette.html', {'recette': recette})
 
 
+@login_required
 def detail_contribuable(request, pk):
     """
     Détails d'un contribuable avec toutes ses recettes
@@ -227,7 +236,8 @@ def detail_contribuable(request, pk):
     for type_impot in TypeImpot.objects.all():
         total_type = recettes.filter(type_impot=type_impot).aggregate(total=Sum('montant'))['total'] or 0
         count_type = recettes.filter(type_impot=type_impot).count()
-        percentage = (total_type / stats['total_verse'] * 100) if stats['total_verse'] > 0 else 0
+        total_verse = stats['total_verse'] or 0
+        percentage = (total_type / total_verse * 100) if total_verse > 0 else 0
         if count_type > 0:
             stats_par_type.append({
                 'type': type_impot,
@@ -246,29 +256,33 @@ def detail_contribuable(request, pk):
     return render(request, 'fiscal/detail_contribuable.html', context)
 
 
+@login_required
 def api_stats_recettes(request):
     """
-    API pour les statistiques des recettes (pour graphiques)
+    API pour les statistiques des recettes (pour graphiques).
+    Agrégation par mois calendaire, du plus ancien au plus récent
+    (12 derniers mois, mois sans recette inclus à 0).
     """
-    # Statistiques mensuelles pour les 12 derniers mois
-    date_fin = datetime.now().date()
-    date_debut = date_fin - timedelta(days=365)
-    
-    recettes_mensuelles = []
-    for i in range(12):
-        mois_debut = date_fin - timedelta(days=30*i)
-        mois_fin = mois_debut + timedelta(days=30)
-        
-        total = Recette.objects.filter(
-            date_paiement__gte=mois_debut,
-            date_paiement__lt=mois_fin
-        ).aggregate(total=Sum('montant'))['total'] or 0
-        
-        recettes_mensuelles.append({
-            'mois': mois_debut.strftime('%Y-%m'),
-            'total': float(total)
-        })
-    
+    today = datetime.now().date()
+    # Premier jour du mois courant, puis reculer de 11 mois calendaires
+    year, month = today.year, today.month
+    months = []
+    for back in range(11, -1, -1):
+        y, m = year, month - back
+        while m <= 0:
+            m += 12
+            y -= 1
+        months.append((y, m))
+    totals = {
+        (row['date_paiement__year'], row['date_paiement__month']): row['total']
+        for row in Recette.objects.filter(
+            date_paiement__gte=datetime(months[0][0], months[0][1], 1).date()
+        ).values('date_paiement__year', 'date_paiement__month').annotate(total=Sum('montant'))
+    }
+    recettes_mensuelles = [
+        {'mois': f'{y:04d}-{m:02d}', 'total': float(totals.get((y, m)) or 0)}
+        for (y, m) in months
+    ]
     return JsonResponse({'recettes_mensuelles': recettes_mensuelles})
 
 

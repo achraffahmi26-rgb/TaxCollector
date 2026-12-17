@@ -1,0 +1,131 @@
+/* TaxCollector — identité « Trésor » : vert forêt profond + or, fond crème.
+   Surcouche UI uniquement : aucune structure ni fonctionnalité modifiée. */
+:root{
+  --tc-forest:#0b3d2e; --tc-forest-2:#0e513c; --tc-forest-3:#14634a;
+  --tc-gold:#c9a227; --tc-gold-soft:#e8cf7a; --tc-cream:#f7f3ea;
+  --tc-ink:#1c2b24; --tc-muted:#64766c; --tc-line:#e3dcc9;
+  --bs-primary:#0e513c; --bs-primary-rgb:14,81,60;
+  --bs-success:#14634a; --bs-success-rgb:20,99,74;
+  --bs-info:#8a6d1d; --bs-info-rgb:138,109,29;
+  --bs-warning:#c9a227; --bs-warning-rgb:201,162,39;
+  --bs-body-bg:var(--tc-cream); --bs-body-color:var(--tc-ink);
+  --bs-link-color:#0e513c; --bs-link-hover-color:#0b3d2e;
+  --bs-border-color:var(--tc-line);
+  --bs-border-radius:.9rem; --bs-border-radius-sm:.6rem; --bs-border-radius-lg:1.15rem;
+}
+body{background:var(--tc-cream);color:var(--tc-ink);
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;}
+h1,h2,.h2,.card-header h6{font-family:Georgia,"Times New Roman",serif;letter-spacing:.01em;}
+::selection{background:var(--tc-gold-soft);color:var(--tc-forest);}
+:focus-visible{outline:3px solid rgba(201,162,39,.55);outline-offset:2px;border-radius:.4rem;}
+
+/* ---------- Barre latérale ---------- */
+.sidebar{min-height:100vh;color:#eef3ec;
+  background:linear-gradient(180deg,var(--tc-forest) 0%,#082e22 78%,#06241b 100%);
+  box-shadow:6px 0 24px rgba(11,61,46,.18);}
+.sidebar .position-sticky{top:0;padding:1.4rem .9rem 1.2rem;}
+.sidebar h4{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:#fff;
+  padding-bottom:1rem;border-bottom:1px solid rgba(201,162,39,.45);}
+.sidebar h4 .bi{color:var(--tc-gold);margin-right:.35rem;}
+.sidebar .nav{gap:.3rem;}
+.sidebar .nav-link{display:flex;align-items:center;gap:.65rem;color:#cfe0d4;
+  padding:.68rem .85rem;border-radius:.8rem;font-weight:550;
+  transition:background .18s ease,color .18s ease,transform .18s ease;}
+.sidebar .nav-link .bi{font-size:1.05rem;color:var(--tc-gold-soft);}
+.sidebar .nav-link:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(3px);}
+.sidebar .nav-link.active{background:linear-gradient(90deg,var(--tc-gold),#dcbc4e);
+  color:var(--tc-forest);font-weight:700;box-shadow:0 6px 16px rgba(201,162,39,.35);}
+.sidebar .nav-link.active .bi{color:var(--tc-forest);}
+.sidebar hr{border-color:rgba(201,162,39,.4);opacity:1;}
+.sidebar .badge.bg-info{background:var(--tc-gold)!important;color:var(--tc-forest)!important;}
+
+/* ---------- Zone principale ---------- */
+.main-content{min-height:100vh;padding-bottom:2.5rem;
+  background:
+    radial-gradient(720px 300px at 85% -80px,rgba(201,162,39,.16),transparent 60%),
+    radial-gradient(640px 320px at -120px 0,rgba(20,99,74,.12),transparent 60%),
+    var(--tc-cream);}
+.main-content>div:first-child{border-bottom:2px solid var(--tc-line)!important;
+  padding-top:1.6rem!important;margin-bottom:1.6rem!important;}
+.main-content h1.h2{font-size:2rem;font-weight:700;color:var(--tc-forest);margin:0;}
+.main-content h1.h2::after{content:"";display:block;width:56px;height:4px;margin-top:.45rem;
+  border-radius:99px;background:linear-gradient(90deg,var(--tc-gold),var(--tc-forest-3));}
+
+/* ---------- Cartes & statistiques ---------- */
+.card{border:1px solid var(--tc-line);border-radius:1.15rem;background:#fffdf7;
+  box-shadow:0 10px 28px rgba(11,61,46,.08);}
+.card-header{background:linear-gradient(180deg,#fffdf7,#faf4e3);
+  border-bottom:1px solid var(--tc-line);border-radius:1.15rem 1.15rem 0 0!important;
+  padding:1rem 1.25rem;}
+.card-header h6{font-size:1.05rem;color:var(--tc-forest)!important;font-weight:700;}
+.card-header h6 .bi{color:var(--tc-gold);margin-right:.35rem;}
+.stat-card{border:1px solid var(--tc-line);border-top:4px solid var(--tc-gold);
+  transition:transform .2s ease,box-shadow .2s ease;}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(11,61,46,.16);}
+.stat-card .h5{font-size:1.45rem;color:var(--tc-forest)!important;font-variant-numeric:tabular-nums;}
+.stat-card .text-xs,.stat-card .text-uppercase{letter-spacing:.08em;font-size:.72rem;color:var(--tc-muted)!important;}
+.stat-card .col-auto .bi{font-size:2rem;color:var(--tc-gold)!important;
+  background:rgba(201,162,39,.14);border-radius:1rem;padding:.55rem .7rem;}
+.border-left-primary,.border-left-success,.border-left-info,.border-left-warning{border-left:1px solid var(--tc-line)!important;}
+
+/* ---------- Boutons, badges, progression ---------- */
+.btn{border-radius:.75rem;font-weight:600;padding:.55rem 1.05rem;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;}
+.btn:hover{transform:translateY(-1px);}
+.btn-primary{background:linear-gradient(180deg,var(--tc-forest-3),var(--tc-forest-2));
+  border-color:var(--tc-forest);color:#fff;box-shadow:0 8px 18px rgba(11,61,46,.25);}
+.btn-primary:hover,.btn-primary:focus{background:var(--tc-forest);border-color:var(--tc-forest);color:#fff;}
+.btn-success{background:var(--tc-forest-3);border-color:var(--tc-forest-3);}
+.btn-outline-primary{color:var(--tc-forest-2);border-color:var(--tc-forest-3);}
+.btn-outline-primary:hover{background:var(--tc-forest-2);border-color:var(--tc-forest-2);color:#fff;}
+.btn-outline-secondary{color:var(--tc-muted);border-color:#cbbf9e;}
+.btn-outline-secondary:hover{background:#efe7d2;color:var(--tc-forest);border-color:#cbbf9e;}
+.badge{border-radius:99px;padding:.42em .8em;font-weight:650;}
+.badge.bg-primary{background:var(--tc-forest-2)!important;}
+.badge.bg-secondary,.badge-tax{background:#e9e0c6!important;color:var(--tc-forest)!important;}
+.badge.bg-warning{background:var(--tc-gold)!important;color:var(--tc-forest)!important;}
+.text-primary{color:var(--tc-forest-2)!important;}
+.text-success{color:var(--tc-forest-3)!important;}
+.text-info{color:#8a6d1d!important;}
+.text-warning{color:#a8861b!important;}
+.progress{background:#eee5cd;border-radius:99px;overflow:hidden;}
+.progress-bar{background:linear-gradient(90deg,var(--tc-forest-3),var(--tc-gold))!important;border-radius:99px;}
+
+/* ---------- Tableaux ---------- */
+.table{--bs-table-bg:transparent;--bs-table-hover-bg:#faf4e0;margin-bottom:0;}
+.table thead th{background:var(--tc-forest);color:#f3ead2;border:0;
+  font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;padding:.85rem 1rem;}
+.table thead th:first-child{border-radius:.8rem 0 0 0;}
+.table thead th:last-child{border-radius:0 .8rem 0 0;}
+.table tbody td{padding:.85rem 1rem;vertical-align:middle;border-color:#efe8d4;}
+.table tbody tr{transition:background .15s ease;}
+.table a{color:var(--tc-forest-2);font-weight:600;text-decoration:none;}
+.table a:hover{color:#8a6d1d;text-decoration:underline;}
+
+/* ---------- Formulaires, alertes, pagination ---------- */
+.form-control,.form-select{border:1.5px solid #d8cdb0;border-radius:.75rem;padding:.62rem .9rem;background:#fff;}
+.form-control:focus,.form-select:focus{border-color:var(--tc-gold);
+  box-shadow:0 0 0 .25rem rgba(201,162,39,.25);}
+.form-label{font-weight:650;color:var(--tc-forest);}
+.alert{border:0;border-left:5px solid var(--tc-gold);border-radius:.9rem;
+  background:#fdf6dd;color:var(--tc-forest);box-shadow:0 8px 20px rgba(11,61,46,.08);}
+.alert-danger{border-left-color:#b42318;background:#fdf0ee;color:#7a271a;}
+.alert-success{border-left-color:var(--tc-forest-3);background:#e9f4ec;}
+.page-link{color:var(--tc-forest-2);border-color:var(--tc-line);border-radius:.6rem!important;margin:0 .15rem;}
+.page-item.active .page-link{background:var(--tc-forest-2);border-color:var(--tc-forest-2);}
+.list-group-item{border-color:#efe8d4;background:transparent;}
+.dropdown-menu{border:1px solid var(--tc-line);border-radius:.9rem;box-shadow:0 16px 34px rgba(11,61,46,.16);}
+
+@media (max-width:767.98px){
+  .main-content h1.h2{font-size:1.55rem;}
+  .sidebar{box-shadow:none;}
+  .table tbody td,.table thead th{padding:.65rem .7rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;}
+  .stat-card:hover,.btn:hover,.sidebar .nav-link:hover{transform:none;}
+}
+@media print{.sidebar{display:none!important;}.main-content{background:#fff;}}
+.card a:not(.btn){color:var(--tc-forest-2);font-weight:600;text-decoration:none;}
+.card a:not(.btn):hover{color:#8a6d1d;text-decoration:underline;}
+.card .text-end strong{white-space:nowrap;}
