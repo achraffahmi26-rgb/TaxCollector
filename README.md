@@ -89,8 +89,6 @@ TaxCollector/
 │   ├── base.html
 │   └── fiscal/           # dashboard, listes, formulaires…
 └── docs/
-    ├── rapport_py.pdf
-    ├── py presentation.pptx
     └── screenshots/      # captures réelles de l'application
 ```
 
