@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Supprimer{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="alert alert-danger">
+        <h4> Confirmation de suppression</h4>
+        <p>Tu es sûr de vouloir supprimer cet élément ?</p>
+    </div>
+
+    <p><strong>ID :</strong> {{ obj.id }}</p>
+    <p><strong>Nom :</strong> {{ obj.nom }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <a href="{% url 'fiscal:liste_suggestion' %}" class="btn btn-secondary">
+            Annuler
+        </a>
+
+        <button type="submit" class="btn btn-danger">
+            Supprimer
+        </button>
+    </form>
+
+</div>
+{% endblock %}
