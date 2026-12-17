@@ -5,6 +5,9 @@ de suivre les contributions par contribuable et par type de taxe, et
 d'assurer la traçabilité des entrées de fonds publics.
 
 > Projet développé par **Achraf Fahmi** dans un cadre académique.
+> Version la plus récente de l'application (l'ancien dépôt `django-project`
+> en est la version antérieure). Les montants sont affichés en euros (€),
+> comme dans l'application d'origine.
 
 ## Aperçu
 
@@ -13,11 +16,11 @@ données de démonstration fictives._
 
 | Connexion | Tableau de bord |
 | --- | --- |
-| ![Page de connexion](docs/screenshots/01-login.png) | ![Tableau de bord](docs/screenshots/02-dashboard.png) |
+| <img src="docs/screenshots/01-login.png" alt="Page de connexion" width="430"> | <img src="docs/screenshots/02-dashboard.png" alt="Tableau de bord" width="430"> |
 | **Recettes : recherche et filtrage** | **Fiche contribuable** |
-| ![Liste des recettes](docs/screenshots/03-recettes.png) | ![Détail d'un contribuable](docs/screenshots/04-detail-contribuable.png) |
+| <img src="docs/screenshots/03-recettes.png" alt="Liste des recettes" width="430"> | <img src="docs/screenshots/04-detail-contribuable.png" alt="Détail d'un contribuable" width="430"> |
 | **Ajouter une recette** | **Suggestions** |
-| ![Formulaire d'ajout de recette](docs/screenshots/05-ajouter-recette.png) | ![Suggestions](docs/screenshots/06-suggestions.png) |
+| <img src="docs/screenshots/05-ajouter-recette.png" alt="Formulaire d'ajout de recette" width="430"> | <img src="docs/screenshots/06-suggestions.png" alt="Suggestions" width="430"> |
 
 - **Connexion** : accès protégé, toutes les pages de données exigent une authentification.
 - **Tableau de bord** : total des recettes, répartition par type d'impôt, principaux contribuables et recettes récentes.
